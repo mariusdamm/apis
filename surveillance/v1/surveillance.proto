@@ -1,0 +1,28 @@
+syntax = "proto3";
+
+package surveillance.v1;
+
+option go_package = "github.com/mariusdamm/apis/gen/go/surveillance/v1";
+
+message RadarObservation {
+  // System Area Code
+  string sac = 1;
+
+  // System identification Code
+  uint32 sic = 2;
+
+  // UTC time of the observation in Unix milliseconds.
+  int64 timestamp_unix_ms = 3;
+
+  // Slant range in meters.
+  double rho_m = 4;
+
+  // Measured azimuth in degrees, as reported by the radar.
+  double theta_deg = 5;
+
+  // 24-bit identifier stored as an unsigned integer (0x000000 to 0xFFFFFF).
+  uint32 aircraft_id = 6;
+
+  // Altitude above mean sea level in feet.
+  int32 altitude_ft = 7;
+}
