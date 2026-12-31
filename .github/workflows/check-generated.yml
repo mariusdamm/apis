@@ -1,0 +1,23 @@
+name: Check generated APIs
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  check-generated:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+      - uses: arduino/setup-protoc@v3
+      - name: Install protoc-gen-go
+        run: go install google.golang.org/protobuf/cmd/protoc-gen-go@v1.36.12
+      - name: Generate APIs
+        run: go generate ./...
+      - name: Check generated files
+        run: |
+          git diff --exit-code
+          test -z "$(git ls-files --others --exclude-standard)"
